@@ -20,10 +20,15 @@ Salesforce (Sfdc) helpers for Rapise.Provides:- Login to and logout from a Sa
 | ----------- | --------------- |
 |  [AddReportFilter](#addreportfilter) | Add a filter to a report in the Report Builder. |
 |  [ClickButton](#clickbutton) | Click a button by its name or title. |
+|  [DeleteTableItem](#deletetableitem) | Delete all rows matching a value from a list view table. |
+|  [EnsureProduct](#ensureproduct) | Make sure a product with a Standard Price exists. |
 |  [FormatDate](#formatdate) | Compute a date relative to today (or a given base) and return it formatted
 for Salesforce date input fields. |
 |  [InlineEdit](#inlineedit) | Click the inline edit pencil icon for a field on a record detail page. |
-|  [Launch](#launch) | Launch Salesforce in a browser and log in. |
+|  [Launch](#launch) | Legacy alias of `Sfdc.Login()` without parameters: opens Salesforce and logs in
+with the default credentials. |
+|  [Login](#login) | Open Salesforce in a browser and log in with the default credentials or as a specific user. |
+|  [Logout](#logout) | Log out of Salesforce if a user is logged in. |
 |  [NavigateModule](#navigatemodule) | Navigate to a module using the navigation bar. |
 |  [OpenApp](#openapp) | Open a Salesforce application from the App Launcher (Waffle menu). |
 |  [RelatedListAction](#relatedlistaction) | Click an action from a Related List's dropdown menu. |
@@ -126,6 +131,83 @@ boolean: true if the button was found and clicked, false otherwise.
 
 <a name="see.also.sfdc.clickbutton"></a>
 
+<a name="DeleteTableItem"></a>    
+#### DeleteTableItem
+
+Delete all rows matching a value from a list view table.
+
+Finds the grid in the object repository, then deletes every row whose cell in the
+specified column equals the value, using the row actions menu and the confirmation
+dialog. Succeeds without changes when no row matches or when the list shows the
+"Nothing to see here" empty state.
+
+Examples:
+```javascript
+Sfdc.SearchTable("AutoAccount");
+Sfdc.DeleteTableItem("Accounts_Table", "AutoAccount Required", "Account Name");
+```
+
+```javascript
+Sfdc.DeleteTableItem(tableObjectId, text, column)
+```
+
+
+**Parameters:**
+
+|  **Name** | **Type** | **Description** |
+| ---------- | -------- | --------------- |
+| tableObjectId | string |  ID of the table (grid) object in the object repository, e.g. Cases_Table. |
+| text | string |  Exact cell value identifying the rows to delete. |
+| column | string |  Column label to match the value in (e.g. Account Name, Name, Subject). |
+
+
+
+
+**Returns:**
+
+boolean: true if all matching rows were deleted or nothing matched, false otherwise.
+
+
+
+<a name="see.also.sfdc.deletetableitem"></a>
+
+<a name="EnsureProduct"></a>    
+#### EnsureProduct
+
+Make sure a product with a Standard Price exists.
+
+Opens the Products list and searches for the exact product name. An existing product is reused.
+A missing product is created as active. When the product has no Standard Price yet,
+the action adds one with the given list price. Existing prices are not changed.
+
+Examples:
+```javascript
+Sfdc.EnsureProduct("AutoOppProducts Basic", 100);
+```
+
+```javascript
+Sfdc.EnsureProduct(productName, listPrice)
+```
+
+
+**Parameters:**
+
+|  **Name** | **Type** | **Description** |
+| ---------- | -------- | --------------- |
+| productName | string |  Exact product name, e.g. AutoOppProducts Basic. |
+| listPrice | number |  List price for the Standard Price Book entry, used only when the product has no Standard Price yet. |
+
+
+
+
+**Returns:**
+
+boolean: true if the product exists and has a Standard Price, false otherwise.
+
+
+
+<a name="see.also.sfdc.ensureproduct"></a>
+
 <a name="FormatDate"></a>    
 #### FormatDate
 
@@ -200,16 +282,8 @@ boolean: true if the edit button was found and clicked, false otherwise.
 <a name="Launch"></a>    
 #### Launch
 
-Launch Salesforce in a browser and log in.
-
-Credentials and the login URL are resolved in this order: environment variables
-(`SF_URL`, `SF_USERNAME`, `SF_PASSWORD`), test parameters (`SfdcUrl`, `SfdcUserName`,
-`SfdcPassword`), then `Shared\Config.xlsx`. If any value is still unknown, Rapise
-prompts for it and saves the answer into `Shared\Config.xlsx`.
-
-When two-factor authentication is enabled, the OTP secret is resolved similarly
-(`SF_OTP` environment variable, `OTP Secret` test parameter, or `Secret` in
-`Shared\Config.xlsx`). The `OTP` public module must be installed.
+Legacy alias of `Sfdc.Login()` without parameters: opens Salesforce and logs in
+with the default credentials. Use `Sfdc.Login` in new tests.
 
 Examples:
 ```javascript
@@ -225,11 +299,83 @@ Sfdc.Launch()
 
 **Returns:**
 
-boolean: true if the login completed and the home page loaded, false if a required setting was not provided.
+boolean: true if the login completed and the home page loaded, false otherwise.
 
 
 
 <a name="see.also.sfdc.launch"></a>
+
+<a name="Login"></a>    
+#### Login
+
+Open Salesforce in a browser and log in with the default credentials or as a specific user.
+Logs out first if a user is already logged in.
+
+The login URL and any parameter that is not specified are resolved in this order:
+environment variables (`SF_URL`, `SF_USERNAME`, `SF_PASSWORD`, `SF_OTP`), test parameters
+(`SfdcUrl`, `SfdcUserName`, `SfdcPassword`, `OTP Secret`), then `Shared\Config.xlsx`
+(`SfdcUrl`, `SfdcUserName`, `SfdcPassword`, `Secret`). If a value is still unknown,
+Rapise prompts for it and saves the answer into `Shared\Config.xlsx`.
+Values passed as parameters are never saved.
+
+If `userName` is specified without `password`, the default password is used.
+The OTP secret is needed only when two-factor authentication is enabled for the user;
+generating the code requires the `OTP` public module.
+
+Examples:
+```javascript
+Sfdc.Login();
+Sfdc.Login("john.doe@example.com", "Secret123");
+```
+
+```javascript
+Sfdc.Login(userName, password, otpSecret)
+```
+
+
+**Parameters:**
+
+|  **Name** | **Type** | **Description** |
+| ---------- | -------- | --------------- |
+| userName | string |  Salesforce username. Default: configured username.<br>Optional. |
+| password | string |  Salesforce password. Default: configured password.<br>Optional. |
+| otpSecret | string |  OTP secret key for two-factor authentication. Default: configured OTP secret.<br>Optional. |
+
+
+
+
+**Returns:**
+
+boolean: true if the login completed and the home page loaded, false otherwise.
+
+
+
+<a name="see.also.sfdc.login"></a>
+
+<a name="Logout"></a>    
+#### Logout
+
+Log out of Salesforce if a user is logged in.
+
+Examples:
+```javascript
+Sfdc.Logout();
+```
+
+```javascript
+Sfdc.Logout()
+```
+
+
+
+
+**Returns:**
+
+boolean: true if no user is logged in after the call, false otherwise.
+
+
+
+<a name="see.also.sfdc.logout"></a>
 
 <a name="NavigateModule"></a>    
 #### NavigateModule
@@ -237,6 +383,8 @@ boolean: true if the login completed and the home page loaded, false if a requir
 Navigate to a module using the navigation bar.
 
 Clicks the module link in the top navigation bar to open that module's list view.
+Opens the Products or Price Books list by URL if its navigation link is missing.
+Opens Tasks in Table view so its grid is available to framework actions.
 
 Examples:
 ```javascript
@@ -259,7 +407,7 @@ Sfdc.NavigateModule(module)
 
 **Returns:**
 
-boolean: true if the module link was found and clicked, false otherwise.
+boolean: true if navigation succeeded and Tasks opened in Table view when applicable, false otherwise.
 
 
 
