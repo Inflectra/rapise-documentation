@@ -185,6 +185,30 @@ Many tables in the dashboard are hierarchical; clicking on an item icon or item 
 !!! note
 	Since Rapise 7.1, you may use a double-click to expand/collapse row details. Double-click anywhere on the row you want to expand/collapse.
 
+!!! note "Rapise 9.2"
+	In Rapise 9.2, the details of test sets, test cases, and test runs open in a [details dialog](#item-details-dialog) instead of expanding inside the row.
+
+### Item Details Dialog
+
+!!! note "Added in Rapise 9.2"
+
+Click the ID of a test set, test case, or test run, or double-click its row, to open the details of the item in a dialog. The dialog takes 95% of the window and has tabs for the parts of the item:
+
+| Item | Tabs |
+| ---- | ---- |
+| Test set | Test Cases, Custom Properties, Parameters, Attachments |
+| Test case | Test Runs, Custom Properties, Parameters |
+| Test run | Test Steps, Details, Attachments |
+
+- **Previous/Next**: click the buttons or press `Alt`+`Left` and `Alt`+`Right` to move through the rows that are visible in the grid, without closing the dialog.
+- **Close**: press `Esc`, click the **x** button, or click outside the dialog.
+- **View**: the context menu of the test case grid in the test set dialog, and of the test run grid in the test case dialog, has a **View** command. It opens the details of that item in a second dialog on top of the first one.
+- **Test Steps**: the steps of a test run are shown in a table whose rows grow to fit their content. You can filter the steps by text and by status. Screenshots that Spira stores with a step appear as thumbnails. Click a thumbnail to open the screenshot in Rapise.
+
+The dialogs support dark mode.
+
+Tables with many rows (more than 250) fill the height of the window.
+
 ### Tree View
 
 Test cases and test sets may be placed into folders in Spira. The dashboard loads the folder hierarchy. To navigate it, click on the folder icons.
@@ -451,7 +475,7 @@ Since Rapise 7.2, you may change the global Test Case filter from `All` to `My A
 
 #### View Test Case Details
 
-Expanding a test case reveals its last 10 runs. The details pane also shows test case parameters (editable, requires Rapise 7.1+) and custom properties (editable).
+Expanding a test case reveals its last 10 runs. The details pane also shows test case parameters (editable, requires Rapise 7.1+) and custom properties (editable). In Rapise 9.2 and later, these details open in the [item details dialog](#item-details-dialog).
 
 #### Perform Test Case Actions
 
@@ -491,7 +515,7 @@ If this option is not set, then the test set status is calculated based on the l
 
 #### View Test Set Details
 
-Expanding a test set reveals the list of included test cases. The details pane also shows test set parameters (editable, requires Rapise 7.1+) and custom properties (editable).
+Expanding a test set reveals the list of included test cases. The details pane also shows test set parameters (editable, requires Rapise 7.1+) and custom properties (editable). In Rapise 9.2 and later, these details open in the [item details dialog](#item-details-dialog).
 
 ##### Add Test Cases
 
@@ -541,7 +565,7 @@ Since Rapise 7.1, to view just test runs of a specific test set run, use the `Ta
 
 #### View Test Run Details
 
-Expanding a test run reveals the report with execution status for every test step. The details pane also contains links to download test run attachments and the execution log.
+Expanding a test run reveals the report with execution status for every test step. The details pane also contains links to download test run attachments and the execution log. In Rapise 9.2 and later, these details open in the [item details dialog](#item-details-dialog).
 
 ### Test Matrix View
 
