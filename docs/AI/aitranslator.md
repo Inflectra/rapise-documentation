@@ -33,8 +33,8 @@ AiTranslator understands your intent and generates the automation code to make i
 AiTranslator works with:
 
 - **[Inflectra.ai](ai_dashboard.md#inflectraai)** - Recommended for seamless integration
-- **Amazon Bedrock** - Anthropic Claude, Qwen models
-- **OpenAI** - All current OpenAI models
+- **Amazon Bedrock** - Anthropic Claude (including Sonnet 5.5), OpenAI GPT-6 (Luna, Terra, Sol), Qwen models
+- **OpenAI** - All current OpenAI models, including GPT-6 (Luna, Terra, Sol)
 
 ## Automatic Invocation
 
