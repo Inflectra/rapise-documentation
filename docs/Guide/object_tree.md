@@ -164,7 +164,12 @@ This node contains [Modules / Page Objects](./Frameworks/pageobjects.md) defined
 
 - **Reload** - Refreshes information about this module.
 - **Add Repository Object** – Creates a new Object Repository and adds an object to it. This option is only available if no Object Repository currently exists and a [template repository](./object_templates.md) has been defined.
+- **Set Image...** - Assigns an icon to this module (Rapise 9.2 and later). See [Page Object Image](#page-object-image).
 - **Delete** - Removes this module.
+
+##### Page Object Image
+
+By default, a Page Object has a standard icon in the **Object Tree**. To give it a different icon, right-click the module and select **Set Image...**. Then select an SVG or PNG file. Rapise copies the image to the folder of the Page Object, saves it as `<Id>.svg` or as `<Id>16.png` and `<Id>32.png` (where `<Id>` is the ID of the Page Object), adds the files to the test, and regenerates the Page Object. The icon in the tree changes at once, there is no need to restart Rapise.
 
 #### Module / Page Action Context Menu
 
@@ -187,7 +192,7 @@ Right-click an object in the **Object Tree** dialog to see:
 
 ![object tree, context menu 2](./img/object_tree_context_object.png){width="222px"}
 
-- **Flash** - Opens the application/URL where the object is located. A frame will blink around the object to show its position on the page.
+- **Flash** - Opens the application/URL where the object is located. A frame will blink around the object to show its position on the page. For mobile objects (Rapise 9.2 and later), Flash shows a dialog with a screenshot of the device and the matching elements highlighted. It uses the current Appium session, so connect to the device first.
 - **Re-Learn** - Opens the [Recorder](recording.md), allowing you to re-learn the object. This is useful if the AUT has changed and the object definition no longer correctly locates the object.
 - **Rename** - Opens the Rename dialog for the object.
 - **Clone** - Makes a copy of the object definition and adds the cloned version to the tree. You can then make changes to the cloned copy.
