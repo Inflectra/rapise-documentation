@@ -87,6 +87,10 @@ AiRobot.DoFullScreen("Open Calculator, compute 25 * 4, and tell me the result");
 AiRobot.DoWindow("Notepad", "Type 'Hello World' and save the file as test.txt");
 ```
 
+### Browser Tabs
+
+`AiRobot.DoWebBrowser` follows the tabs of the browser. If an action opens a new tab, AiRobot continues in that tab. If the active tab is closed, it returns to the previous tab. Only one new tab per action is supported. If several tabs open at once, or the last tab closes, the action fails.
+
 ## Writing Effective Prompts
 
 Be specific in your instructions. AiRobot may choose different paths to accomplish the same goal.

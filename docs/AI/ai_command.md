@@ -145,6 +145,8 @@ However, if a variable is available, the AI will use it when generating the code
 
 ![Create Author with Variable](img/AI_create_author_with_var.png)
 
+A step can also save a value from the application into a variable, and later steps can use it as a `{reference}`. See [AiTranslator Variables](aitranslator.md#variables).
+
 ### Repository Objects
 
 Repository objects play a critical role in contextualizing `AI` actions within the testing framework. They serve as references to UI elements, enabling the AI-generated commands to interact appropriately with these elements.
@@ -294,6 +296,8 @@ In this example, we can see that the AI is clever enough to insert the `clear` c
 
 !!! note
     Rapise looks for the `AIPrompt.txt` file in two folders: `%WORKDIR%/AI` and `%WORKDIR%/Shared`. If both files exist, information from both is used.
+
+    Libraries can also provide their own `AIPrompt.txt` with platform-specific instructions. See [Library Instructions](aitranslator.md#library-instructions).
 
 ### Including Prompts in Prompts
 
