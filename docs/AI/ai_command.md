@@ -111,7 +111,7 @@ An `AI` row must have a non-empty command description. An `AI` command can be mu
 
 ![Login multiline](img/AI_login_as_librarian_multiline.png)
 
-To add a new line while editing a cell, press F2. Then, pressing Enter will add a new line.
+To add a new line while editing a cell, press F2 or Ctrl+click the cell to open the [popup editor](../Guide/rvl_editor.md#popup-editor-for-cell-contents). Then, pressing Enter will add a new line. Press Ctrl+Enter to save the command.
 
 ### Implementation
 

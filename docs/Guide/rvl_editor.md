@@ -59,7 +59,23 @@ Similar logic works for Params, Conditions, Maps, Loops, Assertions, and so on.
 
 Sometimes autocompletion prevents you from entering a desired value. For example, you have a global object `navigator`, and typing it into the **Object** column automatically changes it to `Navigator`.
 
-The solution is to enter the cell to edit text and press `F2`. This will disable autocompletion for this cell, and then you can type any value.
+The solution is to enter the cell to edit text and press `F2`. This will disable autocompletion for this cell, and then you can type any value. In Rapise 9.2 and later, `F2` opens the [popup editor](#popup-editor-for-cell-contents) for most cells. The popup editor does not use autocompletion either.
+
+## Popup Editor for Cell Contents
+
+!!! note "Added in Rapise 9.2"
+
+Press `F2` or `Ctrl`+click a cell to edit its contents in a popup window over the cell. You can resize the window. It is convenient for long values and for values with several lines.
+
+*   **AI command cells** have a formatting toolbar: **Bold**, **Italic**, **Underline**, **Strikethrough**, **Color**, **Clear Formatting** and **Word Wrap**. A pencil button at the right edge of the hovered or active cell also opens the popup editor.
+*   **Other cells**, such as **ParamValue**, have a multi-line text box. Press `Enter` to add a line break.
+*   Click **OK** or press `Ctrl`+`Enter` to save the value. Click **Cancel** or press `Esc` to discard your changes. Saving works like any other cell edit: it can be undone, and the script is parsed again.
+
+The popup editor is not used for disabled cells, for the **Show AI Panel** cell or for [password](#password-param-value) values. In those cells `F2` edits the text in place.
+
+### Multi-Line Values
+
+A **ParamValue** or a comment can contain several lines. The grid shows up to 6 lines of the value. If the value is longer, the last line ends with `...`, and the tooltip shows the whole text. Multi-line values are always edited in the popup editor: typing, double-click, `F2`, `Ctrl`+click or the pencil button opens it. The popup editor of a [full line comment](#full-line-comments) is titled **Comment - Row N**, where N is the row number. When a script with a multi-line comment is converted to JavaScript, every line of the comment stays a comment.
 
 ## Action Params
 
@@ -86,6 +102,8 @@ Once the **ParamType** column is set to `password`, **ParamValue** should be an 
 1.  Change **ParamType** to `string`.
 2.  Type the plain value to be encrypted into **ParamValue**.
 3.  Switch **ParamType** to `password` - the plain value becomes encrypted.
+
+A password value is shown in the grid as `***`, and an empty value stays empty. When you type a value into a password cell, the characters are masked with asterisks as you type. Click the eye button to show or hide them while you edit.
 
 ## Param Dropdowns
 
@@ -160,6 +178,14 @@ Anything typed into the **Type** cell of the commented line is expanded to fill 
 *   **Wrap Selection Into Loop** - Encloses the selected range into a [loop](../RVL/Loops.md).
 *   **Extract Selection as new Sheet** - Creates a new sheet and moves the selected range into it.
 
+## Renaming an Object in the Object Cell
+
+!!! note "Added in Rapise 9.2"
+
+You can rename an object of the local object repository right in the **Object** cell of an action row. Replace the object ID with a new ID that no object uses yet. Rapise asks *Do you want to rename object 'old' to 'new'?* Click **Yes** to rename the object. This works like the **Rename** command of the [context menu](#context-menu): the repository and all RVL files that use the object are updated.
+
+The prompt does not appear for global objects, maps, variables, AI commands, objects from a repository with a prefix, while a script is playing, and when you paste, undo or change many cells at once.
+
 ## Sheet Tab Context Menu
 
 ![Tab Context Menu](./img/rvl_editor_tab_context_menu.png)
@@ -199,6 +225,7 @@ RVL is designed to be a simple grid language and it can be edited in any spreads
 *   ++shift+enter++ - Inserts an empty line after the selected cell.
 *   ++ctrl+d++ - Deletes the line of the selected cell.
 *   ++ctrl+p++ - Reveals optional parameters for an action in the current line, acting like a click on the `Params` button on the RVL Toolbar.
+*   ++f2++ or ++ctrl++ + click - Opens the [popup editor](#popup-editor-for-cell-contents) for the contents of a cell.
 
 ## RVL Toolbox
 
