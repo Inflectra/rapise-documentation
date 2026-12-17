@@ -962,6 +962,10 @@ The code will be inserted into the `AppHelper.js` file at the cursor's position.
 
 Rapise 9.1 and later. An AI agent that works by calling the tools of MCP servers: the Rapise MCP server (test cases, test runs, object repositories, Page Objects) and the Spira MCP server (test cases, test sets, requirements, releases, test runs). It shows its plan before it calls tools that need approval. See [Agentic Chat with MCP](agentic_mcp.md).
 
+#### Rapise Help
+
+Rapise 9.2 and later. A chat that answers questions about Rapise from the Rapise documentation. It searches and reads the documentation with the tools of the Rapise MCP server and links to the pages it used. You can also open it with **Ask AI** on the [Start Page](../Guide/start_page.md#ask-ai). See [Rapise Help Chat](agentic_mcp.md#rapise-help-chat).
+
 ### Deleting Chats
 
 Hover over the top-right corner of a chat in the Chats list to reveal the `...` icon. The menu contains:
