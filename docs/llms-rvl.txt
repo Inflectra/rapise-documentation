@@ -110,6 +110,16 @@ Like an action, an AI step stores its result in `LastResult`. To keep it, assign
 | | AI | Get the number of books in the table. | | | | |
 | | Variable | | | BookCount | variable | LastResult |
 
+### Storing a Value for Later Steps
+Rapise 9.2+. Declare a `Variable` row and tell the AI step to store the value in it. A later step can use the value as `{invoiceId}`. The value is read again every time the test runs. An input parameter of the test cannot be the target.
+| Flow | Type | Object | Action | ParamName | ParamType | ParamValue |
+|------|------|--------|--------|-----------|-----------|------------|
+| | Variable | | | invoiceId | | |
+| | AI | Read the invoice number from the page header and store it in invoiceId. | | | | |
+| | AI | Search for invoice {invoiceId}. | | | | |
+### Optional and Verification Steps
+Rapise 9.2+ (with `airecorder`, see AiTranslator). Write a step that is needed only when its target exists as a condition on the target: "If a row with exactly that Name exists, click Delete". When the target is absent, the step is skipped and passes. One step covers one interaction with one target; use `Condition` rows for conditions on values and for else branches.
+A step of the form "the title is Dashboard" compares the whole value of the element (`VerifyEquals`). A step of the form "the message contains saved" compares part of it (`VerifyContains`). Both ignore letter case; `VerifyEquals` also ignores leading, trailing and repeated spaces.
 ### AI Steps with Map Data
 
 | Flow | Type | Object | Action | ParamName | ParamType | ParamValue |
