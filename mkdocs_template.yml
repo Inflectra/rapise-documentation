@@ -404,6 +404,7 @@ nav:
 - 'AI':
     - 'Overview': 'AI/overview.md'
     - 'AI Dashboard': 'AI/ai_dashboard.md'
+    - 'AiReviewer': 'AI/ai_reviewer.md'
     - 'AI Command': 'AI/ai_command.md'
     - 'AiTranslator': 'AI/aitranslator.md'
     - 'AiTester': 'AI/aitester.md'

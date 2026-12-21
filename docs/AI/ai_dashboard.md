@@ -958,6 +958,10 @@ The code will be inserted into the `AppHelper.js` file at the cursor's position.
 - **Iterate with prompts:** If the first result isn't perfect, continue the chat with follow-up prompts to refine the code.
 - **Use selected code as context:** Select code in the editor before writing a prompt. This allows you to ask the AI to perform actions on a specific block of code, such as `Refactor the selected code` or `Add comments to this function`.
 
+#### AiReviewer
+
+Rapise 9.2 and later. Makes the AI steps of an RVL sheet easier to automate before you run them. The **RVL AiReviewer** workflow suggests fixes for steps that translate poorly, such as compound steps and vague checks, and applies the fixes you accept to the sheet. See [AiReviewer](ai_reviewer.md).
+
 #### MCP Agent
 
 Rapise 9.1 and later. An AI agent that works by calling the tools of MCP servers: the Rapise MCP server (test cases, test runs, object repositories, Page Objects) and the Spira MCP server (test cases, test sets, requirements, releases, test runs). It shows its plan before it calls tools that need approval. See [Agentic Chat with MCP](agentic_mcp.md).
@@ -1100,6 +1104,8 @@ The panel also includes a top-level menu.
 - <span class="nocolor">:heroicons-outline-eye-slash:</span> - hide the panel.
 - <span class="nocolor">:heroicons-outline-arrow-uturn-up:</span> - open the Workflow selection page.
 
+The Workflow selection page shows a tile with a short description for each workflow. In the **New Sessions** dialog of the AI Dashboard, the workflows are in groups. **Assistants** contains AI Code Assistant, RVL AI Assistant and [RVL AiReviewer](ai_reviewer.md). **Data & Scenario Generation** contains the data and test scenario workflows. Rapise 9.2 and later.
+
 ## Framework Folders
 
 When you work with AI in Rapise, it creates a set of folders in the root framework directory.
@@ -1113,6 +1119,7 @@ When you work with AI in Rapise, it creates a set of folders in the root framewo
         - **screenshot.base64** - last screenshot taken in [Chats](#chats).
         - **AIExamples.txt** - the list of liked/disliked [examples](ai_command.md#tuning-with-positive-and-negative-examples) of generated code.
         - **AIPrompt.txt** - [text to add to each AI prompt](ai_command.md#shared-instructions) for AI Command processing.
+        - **AUT.md** - facts about the application under test for [AiReviewer](ai_reviewer.md#autmd) (Rapise 9.2 and later). Rapise reads `Shared/AUT.md` first, then `AI/AUT.md`.
         - **ai.commands.json** - Since Rapise 8.3 command cache is split per Test Case/Page Object folders. For each RVL file that contains AI commands, an `ai.commands.json` is created in the same folder as the RVL file.
 
 ### Source Control
@@ -1122,6 +1129,7 @@ When you put a framework under source control, it is important to add:
   - `options.json`
   - `AIExamples.txt`
   - `AIPrompt.txt`
+  - `AUT.md`
   - `commands` folder with all the files in it. **[Deprecated]**
   - `ai.commands.json` files  
 
