@@ -13,6 +13,8 @@ You open this dialog from the [Mobile Spy](object_spy.md) by clicking the **Test
 ## How to Use
 
 To use this dialog, simply choose the type of locator you want to test (for example, XPath on an iOS device) and click the button. Properties discovered using this locator on the device are displayed in the right panel.
+In Rapise 9.2 and later, the elements found by the locator are also highlighted on the screenshot in the [Mobile Spy](object_spy_mobile.md). Up to 5 matches are highlighted. Click the screenshot to remove the highlights.
+
 The following locator types are available:
 
 -   **XPath** - Allows you to enter an XPath selector that uniquely identifies a specific element within the mobile object hierarchy.

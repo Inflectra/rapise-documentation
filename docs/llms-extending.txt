@@ -150,6 +150,32 @@ var DomMyApp_WebAppProfile = {
 g_webAppProfile = DomMyApp_WebAppProfile;
 ```
 
+### Library Definition (LibDomMyApp.jslib)
+A `.jslib` file next to the `Lib` folder registers the library with `SeSRegisterLibrary`. The file is what Rapise lists in `Tools > Libraries`.
+```javascript
+SeSRegisterLibrary(
+{
+    name: "DOM MyApp",                 // display name
+    load_name: "DomMyApp",             // name used in g_load_libraries
+    category: "Platforms",
+    description: "MyApp support library",
+    dependencies: "Web",               // comma-separated libraries this library needs
+    include: "Lib\\LibDomMyApp\\LibDomMyApp.js",
+    load_order: 50,
+    autoload: false,                   // true: loaded in every test
+    libinit: function(libinfo) { SeSHTMLRegisterPlugin(DomMyAppPlugin); },
+    libcheckweb: function() {          // auto-detection when recording web pages
+        return ("" + Navigator.GetUrl()).indexOf("myapp") != -1;
+    },
+    globalvars: [                      // library parameters shown in the Test Parameters dialog
+        { "name": "MyApp URL", "scriptVariableName": "g_myAppUrl", "defaultValue": "",
+          "description": "URL of MyApp", "category": "MyApp", "type": "string" }
+    ]
+});
+```
+- The libraries named in `dependencies` are loaded together with the library. Since Rapise 9.2 this also holds for the dependencies of an `autoload` library, so `libinit` does not need `SeSLoadLibrary` for them.
+- A library can add a global object (`Sfdc` in DomSalesforce, `EBS` in DomOAF): a `.js` file with the actions and a `.metadata` file that describes them. A Page Object with the same name overrides it.
+- A file named `AiPrompt.txt` in the folder of the library's main file is added to the instructions of AiTranslator when the library is loaded (Rapise 9.2+). Use it to say how to log in, how to navigate and which actions to prefer, for example `Lib/LibDomOAF/AiPrompt.txt`.
 ### Rules File (LibDomMyAppRules.js)
 
 ```javascript
@@ -527,6 +553,7 @@ Rapise includes several built-in extension libraries:
 | Library | Purpose |
 |---------|---------|
 | `DomSalesforce` | Salesforce Lightning controls |
+| `DomOAF` | Oracle E-Business Suite Application Framework pages (table, navigation tree, date picker) and the `EBS` global object (9.2+) |
 | `DomDynamicsCrm` | Microsoft Dynamics 365 controls |
 | `DomDynamicsNAV` | Dynamics NAV/Business Central controls |
 | `DomDynamicsAX` | Dynamics AX controls |

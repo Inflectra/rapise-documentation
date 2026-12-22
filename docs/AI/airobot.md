@@ -19,7 +19,8 @@ AiRobot takes screenshots of the target area (browser, window, or desktop), send
 AiRobot requires AI models with computer use capabilities:
 
 - **[Inflectra.ai](ai_dashboard.md#inflectraai)** - Recommended for seamless integration (Rapise 9.1+)
-- **Anthropic Claude Sonnet** (via AWS Bedrock) - All current Sonnet models
+- **Anthropic Claude Sonnet** (via AWS Bedrock) - All current Sonnet models, including Sonnet 5.5
+- **OpenAI GPT-6 Terra and Luna** (via AWS Bedrock) - Rapise 9.2+. See [GPT-6 Models](#gpt-6-models)
 - **Qwen models** (via AWS Bedrock)
 - **OpenAI Computer Using Agent**
 
@@ -32,6 +33,10 @@ arn:aws:bedrock:<region>:<account-id>:inference-profile/anthropic.claude-sonnet-
 ```
 
 Replace `<region>` with your AWS region (e.g., `us-east-1`) and `<account-id>` with your AWS account ID.
+
+### GPT-6 Models
+
+With the GPT-6 models Terra and Luna on AWS Bedrock, AiRobot works in a step-by-step mode: it performs one action per AI reply, looks at the resulting screen, and then decides on the next action. Select the model in the [AI Dashboard](ai_dashboard.md#openai-gpt-6) settings. No other configuration is needed.
 
 ## Installation
 
@@ -86,6 +91,10 @@ AiRobot.DoFullScreen("Open Calculator, compute 25 * 4, and tell me the result");
 ```javascript
 AiRobot.DoWindow("Notepad", "Type 'Hello World' and save the file as test.txt");
 ```
+
+### Browser Tabs
+
+`AiRobot.DoWebBrowser` follows the tabs of the browser. If an action opens a new tab, AiRobot continues in that tab. If the active tab is closed, it returns to the previous tab. Only one new tab per action is supported. If several tabs open at once, or the last tab closes, the action fails.
 
 ## Writing Effective Prompts
 

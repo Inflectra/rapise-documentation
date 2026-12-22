@@ -327,6 +327,9 @@ After selecting one of these methods, a *Create New Test Case* dialog will appea
 
 ![Name and folder](./img/frameworks_new_tc_name_and_folder.png)
 
+!!! note "Rapise 9.2"
+    If the methodology of the new test case is the same as the methodology of the framework, the test case uses the same libraries as the framework. Rapise copies the `g_load_libraries` list of the framework script into the script of the new test case. Change the libraries of the test case later with the [libraries dialog](../change_the_libraries_being_use.md) if it needs different ones.
+
 #### Test Case Naming
 
 Test case naming can vary based on personal preference and project requirements. Some people prefer shorter names for test cases and organize them into folders, such as *Modules/Invoices/Create*. Others prefer longer, more descriptive names, like *Modules/Invoices/Create New Invoice With Single Item*.

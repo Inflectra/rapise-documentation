@@ -84,6 +84,23 @@ You will also need to provide a `Model ID`. Here are a few examples:
 arn:aws:bedrock:us-east-1:ACCOUNT_ID:inference-profile/us.anthropic.claude-3-5-sonnet-20241022-v2:0
 ```
 
+Rapise 9.2 adds support for Claude Sonnet 5.5. For example, use the global inference profile:
+
+```
+global.anthropic.claude-sonnet-5-5
+```
+
+##### OpenAI GPT-6
+
+Rapise 9.2 adds support for the OpenAI GPT-6 models (Luna, Terra and Sol) on Amazon Bedrock. For example:
+
+```
+global.openai.gpt-6-luna
+global.openai.gpt-6.1-terra
+```
+
+You can set the reasoning effort of a model by adding `?effort=` and a level to the Model ID, for example `global.openai.gpt-6-luna?effort=high`.
+
 ##### Nova
 
 ```
@@ -104,6 +121,8 @@ https://your-deployment-name.openai.azure.com/
 
 Dealing directly with OpenAI models is easy. You do not need to provide any URLs; just specify an API key and a model name.
 
+Rapise 9.2 supports the GPT-6 models: `gpt-6-luna`, `gpt-6.1-terra` and `gpt-6.2-sol`. As with Amazon Bedrock, you can add `?effort=` and a level to the model name to set the reasoning effort, for example `gpt-6-luna?effort=high`.
+
 #### Google
 
 Rapise 8.4 adds support for Gemini models. You can find available model IDs at [https://aistudio.google.com](https://aistudio.google.com). We've achieved good results with `gemini-2.0-flash` and `gemini-2.0-pro-exp-02-05`.
@@ -118,6 +137,24 @@ The Model ID field is now a dropdown that makes it easier to switch between mode
 - **Configured models**: Models set up in the AI Dashboard settings are also included
 
 This eliminates the need to remember and type long model identifiers (like `us.anthropic.claude-sonnet-4-5-20250929-v1:0`) when switching between models. Simply click the Model ID field and select from the list of available options.
+
+#### Models Included with Rapise
+
+!!! note "Updated in Rapise 9.2"
+
+The Model ID dropdown offers the following models out of the box:
+
+| Provider | Models |
+| -------- | ------ |
+| Amazon Bedrock | Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Qwen3-VL-235B |
+| OpenAI | GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.2 Astra |
+| Google | Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, Gemini 4 Hydrogen |
+
+The models in the GPT-6 family differ in cost and capability: Luna is the cheapest and fastest, Terra is a fast mid tier, and Sol balances intelligence and cost for everyday work. Astra is the flagship model for complex reasoning.
+
+Models that were retired by their vendors are no longer in the list: `gpt-4o`, `gpt-4o-mini`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.5`, `claude-sonnet-4-5`, `amazon-nova-pro`, `gemini-2.5-pro`, `gemini-3.1-pro` and `gemini-3.5-flash`. If your options use one of them, select a model from the new list.
+
+[AiTranslator](aitranslator.md) and [AiRobot](airobot.md) work with the GPT-6 models and with Claude Sonnet 5.5.
 
 #### Proxy
 
@@ -146,6 +183,14 @@ This is a general-purpose chat with an AI model. You can ask questions and recei
     2. **Cross-Platform Support**: It should be able to test applications on various platforms (e.g., web, mobile, desktop) to accommodate different user environments.
 
     3. **Ease of Use**: The framework should have a user-friendly interface and clear documentation, making it easy for testers and developers to write and maintain tests.
+
+**Stopping a Request**
+
+While the AI is working on a reply, the **Send** button in the AI Chat and [MCP Agent](#mcp-agent) chats turns into a **Stop** button. Click it to cancel the request. The chat then shows the message *Cancelled by user*, and you can send a new message.
+
+**Applying Code from a Reply**
+
+When a reply contains code blocks, each block has its own **Apply** button next to the **Copy** button. If a reply has several blocks, you can apply them one by one.
 
 #### AI Command
 
@@ -913,9 +958,24 @@ The code will be inserted into the `AppHelper.js` file at the cursor's position.
 - **Iterate with prompts:** If the first result isn't perfect, continue the chat with follow-up prompts to refine the code.
 - **Use selected code as context:** Select code in the editor before writing a prompt. This allows you to ask the AI to perform actions on a specific block of code, such as `Refactor the selected code` or `Add comments to this function`.
 
+#### AiReviewer
+
+Rapise 9.2 and later. Makes the AI steps of an RVL sheet easier to automate before you run them. The **RVL AiReviewer** workflow suggests fixes for steps that translate poorly, such as compound steps and vague checks, and applies the fixes you accept to the sheet. See [AiReviewer](ai_reviewer.md).
+
 #### MCP Agent
 
 Rapise 9.1 and later. An AI agent that works by calling the tools of MCP servers: the Rapise MCP server (test cases, test runs, object repositories, Page Objects) and the Spira MCP server (test cases, test sets, requirements, releases, test runs). It shows its plan before it calls tools that need approval. See [Agentic Chat with MCP](agentic_mcp.md).
+
+#### Rapise Help
+
+Rapise 9.2 and later. A chat that answers questions about Rapise from the Rapise documentation. It searches and reads the documentation with the tools of the Rapise MCP server and links to the pages it used. You can also open it with **Ask AI** on the [Start Page](../Guide/start_page.md#ask-ai). See [Rapise Help Chat](agentic_mcp.md#rapise-help-chat).
+
+### Deleting Chats
+
+Hover over the top-right corner of a chat in the Chats list to reveal the `...` icon. The menu contains:
+
+- **Delete**: deletes this chat.
+- **Delete this and older**: deletes this chat and all chats older than it. Rapise asks you to confirm and shows how many chats will be deleted. This cannot be undone.
 
 ### Snapshots
 
@@ -1044,6 +1104,8 @@ The panel also includes a top-level menu.
 - <span class="nocolor">:heroicons-outline-eye-slash:</span> - hide the panel.
 - <span class="nocolor">:heroicons-outline-arrow-uturn-up:</span> - open the Workflow selection page.
 
+The Workflow selection page shows a tile with a short description for each workflow. In the **New Sessions** dialog of the AI Dashboard, the workflows are in groups. **Assistants** contains AI Code Assistant, RVL AI Assistant and [RVL AiReviewer](ai_reviewer.md). **Data & Scenario Generation** contains the data and test scenario workflows. Rapise 9.2 and later.
+
 ## Framework Folders
 
 When you work with AI in Rapise, it creates a set of folders in the root framework directory.
@@ -1057,6 +1119,7 @@ When you work with AI in Rapise, it creates a set of folders in the root framewo
         - **screenshot.base64** - last screenshot taken in [Chats](#chats).
         - **AIExamples.txt** - the list of liked/disliked [examples](ai_command.md#tuning-with-positive-and-negative-examples) of generated code.
         - **AIPrompt.txt** - [text to add to each AI prompt](ai_command.md#shared-instructions) for AI Command processing.
+        - **AUT.md** - facts about the application under test for [AiReviewer](ai_reviewer.md#autmd) (Rapise 9.2 and later). Rapise reads `Shared/AUT.md` first, then `AI/AUT.md`.
         - **ai.commands.json** - Since Rapise 8.3 command cache is split per Test Case/Page Object folders. For each RVL file that contains AI commands, an `ai.commands.json` is created in the same folder as the RVL file.
 
 ### Source Control
@@ -1066,6 +1129,7 @@ When you put a framework under source control, it is important to add:
   - `options.json`
   - `AIExamples.txt`
   - `AIPrompt.txt`
+  - `AUT.md`
   - `commands` folder with all the files in it. **[Deprecated]**
   - `ai.commands.json` files  
 

@@ -12,6 +12,15 @@ Create your library using the `Create... > User Lib...` menu.
 
 ![create lib](./img/tutorial_custom_library_create_userlib.png)
 
+## Loading and Dependencies
+
+A library is described by a `.jslib` file (for example, `LibUser.jslib`) that calls `SeSRegisterLibrary`. Two properties of this definition control how the library is loaded:
+
+*   `autoload`: if `true`, Rapise loads the library in every test, without selecting it in the [libraries dialog](change_the_libraries_being_use.md). During recording, a library with `recording: false` is not loaded automatically.
+*   `dependencies`: a comma-separated list of the libraries that this library needs, for example `dependencies: "Web"`. When Rapise loads the library, it loads the libraries from this list as well.
+
+In Rapise 9.2 and later, the dependencies of an autoload library are loaded automatically too. You no longer need to call `SeSLoadLibrary` from the `libinit` function of your library to load them.
+
 ## Basic Support
 
 Define one or more application-specific [Global Objects](../Guide/global_objects.md).

@@ -15,6 +15,8 @@ Rapise documentation is organized into sections for different aspects of the too
 - [llms-rvl.txt](llms-rvl.txt): RVL (Rapise Visual Language) syntax and concepts
 - [llms-framework.txt](llms-framework.txt): Test framework structure and files
 - [llms-extending.txt](llms-extending.txt): Creating page objects and extension libraries
+- [llms-ui.txt](llms-ui.txt): Rapise IDE windows, menus, dialogs and common workflows, with links to documentation sections
+- [llms-sections.json](llms-sections.json): All documentation split into sections (location, url, path, title, Markdown text) for search
 
 ## Full Documentation
 
@@ -1074,8 +1076,8 @@ Every RVL script has exactly 7 columns:
 |------|------|--------|--------|-----------|-----------|------------|
 
 - **Flow**: Control flow keywords (If, ElseIf, Else, Loop, End, Map, #, /*, */, ?, And, Or)
-- **Type**: Row type (Action, Variable, Param, Condition, Assert, Rows, Range, Database)
-- **Object**: Object ID or map name
+- **Type**: Row type (Action, AI, Variable, Param, Condition, Assert, Rows, Range, Database)
+- **Object**: Object ID, map name or AI step description
 - **Action**: Method to call or condition type
 - **ParamName**: Parameter name
 - **ParamType**: Data type (string, number, boolean, variable, expression)
@@ -1136,6 +1138,69 @@ Using LastResult from previous action:
 | Flow | Type | Object | Action | ParamName | ParamType | ParamValue |
 |------|------|--------|--------|-----------|-----------|------------|
 | ? | Action | OptionalPopup | DoClick | | | |
+
+---
+
+## AI Steps
+
+An AI step is a test step described in natural language, Rapise performs it with AI at runtime. The description goes to the Object column. Rapise stores a unique step ID in ParamValue of AI rows: leave it empty when adding a step and do not change it in existing steps.
+
+| Flow | Type | Object | Action | ParamName | ParamType | ParamValue |
+|------|------|--------|--------|-----------|-----------|------------|
+| | AI | Open the Books page. | | | | |
+| | AI | Check that the book list is displayed. | | | | |
+
+### Parameterized AI Step
+
+The description references parameters with `{paramName}`. Each parameter has a Param row right after the AI row. Every `{paramName}` needs a Param row and every Param row must be referenced in the description, otherwise it is ignored.
+
+| Flow | Type | Object | Action | ParamName | ParamType | ParamValue |
+|------|------|--------|--------|-----------|-----------|------------|
+| | AI | Log in as {username}/{password}. | | | | |
+| | Param | | | username | string | librarian |
+| | Param | | | password | string | librarian |
+
+A parameter may take its value from a variable (`variable` ParamType) or from a map column (map name as ParamType, see [Maps](#maps-data-tables)):
+
+| Flow | Type | Object | Action | ParamName | ParamType | ParamValue |
+|------|------|--------|--------|-----------|-----------|------------|
+| | AI | Check that the table has {count} books. | | | | |
+| | Param | | | count | variable | BookCount |
+
+### Saving the Result of an AI Step
+
+Like an action, an AI step stores its result in `LastResult`. To keep it, assign `LastResult` to a variable right after the step:
+
+| Flow | Type | Object | Action | ParamName | ParamType | ParamValue |
+|------|------|--------|--------|-----------|-----------|------------|
+| | AI | Get the number of books in the table. | | | | |
+| | Variable | | | BookCount | variable | LastResult |
+
+### Storing a Value for Later Steps
+Rapise 9.2+. Declare a `Variable` row and tell the AI step to store the value in it. A later step can use the value as `{invoiceId}`. The value is read again every time the test runs. An input parameter of the test cannot be the target.
+| Flow | Type | Object | Action | ParamName | ParamType | ParamValue |
+|------|------|--------|--------|-----------|-----------|------------|
+| | Variable | | | invoiceId | | |
+| | AI | Read the invoice number from the page header and store it in invoiceId. | | | | |
+| | AI | Search for invoice {invoiceId}. | | | | |
+### Optional and Verification Steps
+Rapise 9.2+ (with `airecorder`, see AiTranslator). Write a step that is needed only when its target exists as a condition on the target: "If a row with exactly that Name exists, click Delete". When the target is absent, the step is skipped and passes. One step covers one interaction with one target; use `Condition` rows for conditions on values and for else branches.
+A step of the form "the title is Dashboard" compares the whole value of the element (`VerifyEquals`). A step of the form "the message contains saved" compares part of it (`VerifyContains`). Both ignore letter case; `VerifyEquals` also ignores leading, trailing and repeated spaces.
+### AI Steps with Map Data
+
+| Flow | Type | Object | Action | ParamName | ParamType | ParamValue |
+|------|------|--------|--------|-----------|-----------|------------|
+| Map | Rows | Users | | | | |
+| | username | password | | | | |
+| | librarian | librarian | | | | |
+| | borrower | borrower | | | | |
+| End | of Map | | | | | |
+| Loop | Map | Users | | | | |
+| | AI | Log in as {username}/{password}. | | | | |
+| | Param | | | username | Users | username |
+| | Param | | | password | Users | password |
+| | AI | Log out. | | | | |
+| End | of Loop | | | | | |
 
 ---
 
@@ -1291,6 +1356,16 @@ Reference variables with `variable` as ParamType:
 | Map | Range | TestData | | fileName | string | %WORKDIR%\Data.xlsx |
 | | Param | | | sheetName | string | Sheet1 |
 | End | of Map | | | | | |
+
+### Advancing a Map Manually
+
+Call `DoSequential` on a defined map to advance its active row by one. The action takes no parameters.
+
+| Flow | Type | Object | Action | ParamName | ParamType | ParamValue |
+|------|------|--------|--------|-----------|-----------|------------|
+| | Action | TestData | DoSequential | | | |
+
+`DoSequential` returns `true` when it advances to the next row. If the active row is already the last row in the range, it returns `false` and moves back to the first row in the range. It also returns `false` if no spreadsheet is attached.
 
 ### Using Map Data in Loop
 
@@ -1909,6 +1984,7 @@ Common libraries:
 - `Web` - Selenium/Chrome web testing
 - `UIAutomation` - Windows UI Automation
 - `DomSalesforce` - Salesforce Lightning components
+- `DomOAF` - Oracle E-Business Suite OAF pages (9.2+)
 - `DomDynamicsCrm` - Microsoft Dynamics CRM
 - `Mobile` - Appium mobile testing
 
@@ -1941,6 +2017,8 @@ Common libraries:
 4. Create `Objects.js` (or learn objects via Rapise)
 5. Optionally create `Main.rvl.xlsx` for RVL tests
 6. Add `User.js` for custom functions
+
+When a test case is created from Rapise with the same methodology as the framework (Rapise 9.2+), its `g_load_libraries` is copied from the framework script.
 
 ```javascript
 // Minimal Main.js
@@ -2118,6 +2196,32 @@ var DomMyApp_WebAppProfile = {
 g_webAppProfile = DomMyApp_WebAppProfile;
 ```
 
+### Library Definition (LibDomMyApp.jslib)
+A `.jslib` file next to the `Lib` folder registers the library with `SeSRegisterLibrary`. The file is what Rapise lists in `Tools > Libraries`.
+```javascript
+SeSRegisterLibrary(
+{
+    name: "DOM MyApp",                 // display name
+    load_name: "DomMyApp",             // name used in g_load_libraries
+    category: "Platforms",
+    description: "MyApp support library",
+    dependencies: "Web",               // comma-separated libraries this library needs
+    include: "Lib\\LibDomMyApp\\LibDomMyApp.js",
+    load_order: 50,
+    autoload: false,                   // true: loaded in every test
+    libinit: function(libinfo) { SeSHTMLRegisterPlugin(DomMyAppPlugin); },
+    libcheckweb: function() {          // auto-detection when recording web pages
+        return ("" + Navigator.GetUrl()).indexOf("myapp") != -1;
+    },
+    globalvars: [                      // library parameters shown in the Test Parameters dialog
+        { "name": "MyApp URL", "scriptVariableName": "g_myAppUrl", "defaultValue": "",
+          "description": "URL of MyApp", "category": "MyApp", "type": "string" }
+    ]
+});
+```
+- The libraries named in `dependencies` are loaded together with the library. Since Rapise 9.2 this also holds for the dependencies of an `autoload` library, so `libinit` does not need `SeSLoadLibrary` for them.
+- A library can add a global object (`Sfdc` in DomSalesforce, `EBS` in DomOAF): a `.js` file with the actions and a `.metadata` file that describes them. A Page Object with the same name overrides it.
+- A file named `AiPrompt.txt` in the folder of the library's main file is added to the instructions of AiTranslator when the library is loaded (Rapise 9.2+). Use it to say how to log in, how to navigate and which actions to prefer, for example `Lib/LibDomOAF/AiPrompt.txt`.
 ### Rules File (LibDomMyAppRules.js)
 
 ```javascript
@@ -2495,6 +2599,7 @@ Rapise includes several built-in extension libraries:
 | Library | Purpose |
 |---------|---------|
 | `DomSalesforce` | Salesforce Lightning controls |
+| `DomOAF` | Oracle E-Business Suite Application Framework pages (table, navigation tree, date picker) and the `EBS` global object (9.2+) |
 | `DomDynamicsCrm` | Microsoft Dynamics 365 controls |
 | `DomDynamicsNAV` | Dynamics NAV/Business Central controls |
 | `DomDynamicsAX` | Dynamics AX controls |
@@ -2545,4 +2650,4 @@ These functions are used in behavior files (e.g., `DomMyAppComboBox.js`) during 
 *Note: Functions like `SeSRegisterRule`, `SeSRegisterBehavior`, and `g_helper.IncludeOnce` are part of the Rapise Engine architecture. They are shown in the library examples above for understanding structure, but users don't call them directly in test code.*
 
 ---
-Generated: 2026-11-24 11:25:05
+Generated: 2026-12-17 15:26:31

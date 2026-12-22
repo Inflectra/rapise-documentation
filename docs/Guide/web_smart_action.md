@@ -92,7 +92,8 @@ SmartAction supports all standard object actions plus several special actions:
 | `CheckExists` | Check existence without assertion |
 | `DoWaitFor` | Wait for object to appear |
 | `Verify` | Verify a property value equals expected |
-| `VerifyContains` | Verify a property value contains expected substring |
+| `VerifyContains` | Verify a property value contains expected substring. The comparison ignores letter case. |
+| `VerifyEquals` | Verify the whole property value equals the expected value. The comparison ignores letter case and leading, trailing or repeated spaces. |
 | `Compare Images` | Compare object screenshot with reference image |
 | `AI Compare Images` | Use AI to compare images semantically |
 

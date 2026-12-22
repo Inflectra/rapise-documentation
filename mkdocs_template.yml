@@ -404,6 +404,7 @@ nav:
 - 'AI':
     - 'Overview': 'AI/overview.md'
     - 'AI Dashboard': 'AI/ai_dashboard.md'
+    - 'AiReviewer': 'AI/ai_reviewer.md'
     - 'AI Command': 'AI/ai_command.md'
     - 'AiTranslator': 'AI/aitranslator.md'
     - 'AiTester': 'AI/aitester.md'
@@ -427,6 +428,7 @@ nav:
     - 'Training': 'Intro/training.md'
     - 'Playground': 'Intro/uitap.md'
 - 'Release Notes':
+    - 'Release Notes for 9.1': 'New/9_2.md'
     - 'Release Notes for 9.1': 'New/9_1.md'
     - 'Release Notes for 9.0': 'New/9_0.md'
     - 'Release Notes for 8.6': 'New/8_6.md'

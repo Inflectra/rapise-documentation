@@ -74,6 +74,33 @@ Right-click on a folder to see:
 *   **Add All Files**: In [Show Files and Folders](#show-files-and-folders) mode, you may add all external files at once using this menu item.
 *   **Remove from Test**: Removes the selected grouping from the test. This does **not** delete its included files from your hard disk.
 *   **Remove All from Disk**: Removes all files within the selected grouping from your hard disk.
+*   **Clean Up...**: Opens the [Clean Up](#clean-up) dialog (Rapise 9.2 and later).
+
+## Clean Up
+
+!!! note "Added in Rapise 9.2"
+
+Test runs leave files behind: reports, logs, player scripts and so on. They take up disk space. The **Clean Up** dialog finds such files in the test folder and lets you delete the ones you do not need.
+
+To open it, right-click the root node or a folder node in the Test Files view and select **Clean Up...**.
+
+The dialog lists the files by category. Each category shows the number of files and their total size:
+
+| Category | Files |
+| -------- | ----- |
+| Reports folders | Everything in the `Reports` folders |
+| Other reports | `*.trp` files outside the `Reports` folders |
+| Log files | `*.log` |
+| Intermediate Files | Player files (`Play.cmd`, `Record.cmd`), SmartAction files (`actions.json`, `smartaction.json`), SmartAction patch files (`*.jspatch`), TAP files (`*.tap`) and local user settings (`*.sstest.user`) |
+| Others not included into the test | Other files in the test folder that are not added to the test |
+
+Select the files to delete with the check boxes. **Select All** and **Select None** work on the files that are currently shown. The status line shows the number and the total size of the selected files.
+
+*   **Filter**: Type a wildcard (for example `*.trp;*/Reports/*`) or, if you select **Regex**, a regular expression, to show only the matching files. The pattern is matched against the path relative to the test folder. Separate several wildcards with `;`. The filter is applied after 4 characters.
+*   **Grouping**: Right-click a category to show its files as they are on disk, grouped by extension, or grouped by name and extension.
+*   **Delete**: Rapise asks you to confirm and then permanently deletes the selected files. This cannot be undone. Folders that become empty are removed. The test folder itself is never removed.
+
+Files that Rapise needs, such as `.sstest` and `.metadata` files and the object repository files, are not listed.
 
 ## File Node
 

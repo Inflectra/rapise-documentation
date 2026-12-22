@@ -29,6 +29,11 @@ Provides tools for interacting with your Rapise testing framework:
 - Execute tests
 - Access object repositories
 - Work with Page Objects and Modules
+- Create and edit Page Objects: add, change or remove actions and their parameters, and run a Page Object action
+- Search the Rapise documentation and read its sections (Rapise 9.2 and later)
+- Import Spira test cases into Rapise test cases (Rapise 9.2 and later)
+
+The Rapise MCP server also runs outside the AI Dashboard. External AI clients that support MCP can connect to it at `http://localhost:<port>/mcp`, where `<port>` is the **MCP Server Port** in [Rapise Settings](../Guide/options_dialog.md#mcp-server). Rapise accepts requests only from local programs. Requests that come from web pages of other sites are refused.
 
 ### Spira MCP Server
 
@@ -38,6 +43,21 @@ Provides tools for test management operations:
 - Access requirements and releases
 - Work with test runs and results
 - Manage automation hosts
+
+The Spira MCP server is included in Rapise and runs on the Node.js that comes with Rapise (Rapise 9.2 and later). You do not need to install anything else. It uses the Spira connection of Rapise. If your `mcp-servers.json` still starts the earlier Python-based Spira server, Rapise switches it to the new one.
+
+## Rapise Help Chat
+
+!!! note "Added in Rapise 9.2"
+
+**Rapise Help** is a chat that answers questions about using Rapise. It searches the Rapise documentation, reads the relevant sections and answers from them, with links to the documentation pages. It does not change anything in your framework. If you ask it to do a task, it directs you to the MCP Agent chat.
+
+Open it in one of these ways:
+
+- Type a question in the search box of the [Start Page](../Guide/start_page.md#ask-ai) and click **Ask AI**.
+- In the [AI Dashboard](ai_dashboard.md), create a new chat and select **Rapise Help** as the workflow.
+
+Rapise Help needs an AI provider and the Rapise MCP server, so set the **MCP Server Port** in [Rapise Settings](../Guide/options_dialog.md#mcp-server). The documentation tools of this chat run without asking for approval.
 
 ## Getting Started
 
@@ -71,6 +91,34 @@ Type your request in natural language:
 ```
 "What test cases failed in the last test run?"
 ```
+
+## MCP Server Status
+
+!!! note "Added in Rapise 9.2"
+
+The MCP Agent chat shows a status bar with one badge for each MCP server: Rapise and SpiraTest. A badge shows the state of the connection:
+
+| Status | Meaning |
+| ------ | ------- |
+| Checking… | The dashboard is checking whether the server is ready. |
+| Available | The agent can connect to the server and use its enabled tools. |
+| Off | The **MCP Server Port** of Rapise is set to 0. |
+| Port ... in use | Another program uses the configured port. Choose a different port. |
+| Other window | The Rapise tools in this chat run in another open Rapise window. |
+| Unavailable | The server needs setup, is switched off in the dashboard, has no enabled tools, or cannot be reached. |
+
+The question mark next to **MCP servers** opens a short help topic about these settings.
+
+**Changing the Rapise MCP port.** Click **Settings** in the Rapise badge, enter a port between 0 and 65535 and click **Apply**. The new port is used at once, you do not need to restart Rapise. The default port is 8275, and 0 turns the Rapise MCP server off. You can also change the port in [Rapise Settings](../Guide/options_dialog.md#mcp-server).
+
+## Importing Spira Test Cases
+
+Ask the MCP Agent to import a Spira test case into a Rapise test case, for example *import TC:20001 from Spira project 12 into the new test case "Login"*. Rapise downloads the steps from Spira and writes them in one of two forms:
+
+- **AI scenario** (the default). Each Spira step becomes an AI step in the scenario of the test case. The sample data and the expected result of the step are added as `Sample Data:` and `Expected Result:` lines. Each `${name}` placeholder becomes a variable. See [AiTranslator](aitranslator.md).
+- **Manual steps**. The steps are stored as classic manual steps, and the test stays a manual test. Ask for this explicitly, for example *import it as manual steps*.
+
+The import does not overwrite an AI scenario that already has steps. Import into a new test case instead. To import a whole Spira folder, the agent creates one Rapise test case for each Spira test case and imports them one at a time.
 
 ## How It Works
 
@@ -159,7 +207,7 @@ The policies are saved in `mcp-servers.json` (`autoApprove` and `disabledTools` 
 
 ### "No MCP tools available"
 
-- Check that MCP servers are configured and running
+- Check that MCP servers are configured and running, and look at the [status badges](#mcp-server-status) of the chat
 - In AI Dashboard **Settings** > **MCP**, check that the server is switched on and shows its number of tools (click the server to connect)
 - The Rapise MCP server needs the **MCP Server Port** set in [Rapise Settings](../Guide/options_dialog.md#mcp-server)
 - Ensure the AI provider is properly configured

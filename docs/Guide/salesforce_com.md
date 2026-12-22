@@ -48,6 +48,26 @@ In addition to the standard HTML object methods and properties, you can perform 
 -   **GetColumnName** - Gets the caption of a column.
 -   **GetRowCount** - Gets the number of rows in the grid.
 
+## Sfdc Global Object
+
+!!! note "Added in Rapise 9.2"
+
+The **DomSalesforce** library includes the [Sfdc](../Libraries/Sfdc.md) global object. It has ready-made actions for the Salesforce Lightning Experience: logging in and out, opening applications and modules, selecting list views, filling in forms, working with related lists and verifying records. Because the actions find the controls by their labels, a test does not depend on the internal IDs of Salesforce elements, which change often.
+
+```javascript
+Sfdc.Login();
+Sfdc.OpenApp("Sales");
+Sfdc.NavigateModule("Accounts");
+Sfdc.SearchTable("Acme");
+Sfdc.Logout();
+```
+
+[Sfdc.Login](../Libraries/Sfdc.md#login) opens Salesforce in a browser and logs in, including the current Salesforce login page. If a user is already logged in, it logs out first. It reads the URL, user name and password from environment variables, test parameters or `Shared\Config.xlsx`. If a value is missing, Rapise asks for it and saves it in `Shared\Config.xlsx`. To log in as a specific user, pass the user name and password. If two-factor authentication is on, pass the OTP secret or configure it, and add the `OTP` public module. [Sfdc.Logout](../Libraries/Sfdc.md#logout) logs the user out.
+
+`Sfdc.Launch` is the earlier name of `Sfdc.Login()` without parameters. Use `Sfdc.Login` in new tests.
+
+[AiTranslator](../AI/aitranslator.md) uses the `Sfdc` actions when it translates AI commands for Salesforce pages.
+
 ## See Also
 
 -   [Get the framework for testing Salesforce (GitHub)](https://github.com/Inflectra/rapise-sfdc)

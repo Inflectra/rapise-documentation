@@ -502,6 +502,7 @@ Common libraries:
 - `Web` - Selenium/Chrome web testing
 - `UIAutomation` - Windows UI Automation
 - `DomSalesforce` - Salesforce Lightning components
+- `DomOAF` - Oracle E-Business Suite OAF pages (9.2+)
 - `DomDynamicsCrm` - Microsoft Dynamics CRM
 - `Mobile` - Appium mobile testing
 
@@ -534,6 +535,8 @@ Common libraries:
 4. Create `Objects.js` (or learn objects via Rapise)
 5. Optionally create `Main.rvl.xlsx` for RVL tests
 6. Add `User.js` for custom functions
+
+When a test case is created from Rapise with the same methodology as the framework (Rapise 9.2+), its `g_load_libraries` is copied from the framework script.
 
 ```javascript
 // Minimal Main.js

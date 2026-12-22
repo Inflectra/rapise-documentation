@@ -27,7 +27,8 @@ This displays a snapshot of the screen on the mobile device under test. The obje
 - **Learn Object** - This option is only displayed in Recording mode and allows you to add the currently selected object to the [Object Tree](object_tree.md) for the current test. It can then be used as a scriptable object in the test.
 - **Spy > Page Source** - This allows you to view the mobile device's source in a text editor, such as Notepad. It displays the objects from the tree view as an XML document.
 - **Spy > Go to URL** - This instructs the mobile device to navigate its built-in web browser to a specific URL.
-- **Test Locator** - This displays the [Mobile Test Locator](mobile_test_locator_dialog.md) dialog box, allowing you to try different locators to resolve specific objects in the object hierarchy. It includes options such as XPath and IDs.
+- **Verify (++ctrl+1++)** - Rapise 9.2 and later. This is only available in Recording mode. It opens the [Verify Object Properties](verify_object_properties.md) dialog for the selected object, so you can add an assertion for the object to the test, in JavaScript or RVL.
+- **Test Locator** - This displays the [Mobile Test Locator](mobile_test_locator_dialog.md) dialog box, allowing you to try different locators to resolve specific objects in the object hierarchy. It includes options such as XPath and IDs. In Rapise 9.2 and later, the elements found by the locator are highlighted in the Spy (up to 5 matches).
 - **Profile** - This allows you to change the profile of the mobile device you are testing while the Spy dialog is open.
 - **Edit Profiles** - This opens the [Mobile Settings](mobile_settings_dialog.md) dialog box. You cannot be connected to the device to do this.
 - **Context** - This displays either 'Maintenance Mode' or 'Recording Mode'.

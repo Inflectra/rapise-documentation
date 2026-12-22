@@ -8,11 +8,36 @@
     If you have any feedback or suggestions regarding this roadmap, please email us at support@inflectra.com.
 
 
-## Version 9.0 (Q1 2026)
+## Delivered in 2026
+
+### [Version 9.0](9_0.md) (March 2026)
 
 - AI-based self-healing for Web tests
+- Inflectra.ai enabled during test case playback
+- Upgrade to Node.js 22, Selenium 4.40 and Appium 8.0.1
 
-## 2026
+### [Version 9.1](9_1.md) (September 2026)
+
+- AiTranslator: translates manual test steps written in natural language into automated SmartActions
+- AiTranslator and AiRobot available through Inflectra.ai
+- Agentic chat with Rapise and Spira MCP servers
+- In-place editing of AI commands and the RVL AI Assistant
+- Test > Modernize command to run self-healing for all objects
+- Installation over an existing version without uninstalling
+
+### [Version 9.2](9_2.md) (December 2026)
+
+- Oracle E-Business Suite: testing of Oracle Forms and OAF pages with the new EBS global object and DomOAF library
+- AiTranslator: named variables, optional steps, step review and use of page objects and library global objects
+- Rapise Help chat in the AI Dashboard and on the Start Page
+- Rapise MCP server: creating and editing Page Objects, documentation search, and importing Spira test cases as AI scenarios or manual steps
+- Spira MCP server ported to Node.js and included in the installer
+- Spira integration switched from SOAP to the Spira REST API. The Spira Dashboard was upgraded and shows Test Set, Test Case and Test Run details.
+- RVL Editor: popup cell editor, multi-line values, password masking and renaming objects in the cell
+- Clean Up dialog to prune old reports and temporary files
+- Embedded browser (CEF) upgraded to version 154, 64-bit Node.js
+
+## 2027
 
 We will continue our AI research and enhance Rapise with more AI-based features. These features will help in areas such as manual-to-automated test case conversion, augmented recording, and framework management.
 
@@ -26,25 +51,17 @@ We will also continue to work on deep integration between Rapise, Spira, and Git
 
 Use AiRobot to perform complex UI interactions when traditional automation is too complex or not possible.
 
-#### Enhance Rapise MCP Server
-
-Interact with the opened testing framework to ask questions and create test cases or page objects from a text prompt.
-
-#### Support for Agentic Workflows 
-
-Ability to chat with Spira and Rapise to perform high-level tasks like exporting/importing data, performing data analysis, and executing complex user-based scenarios, including code generation.
-
-#### AI-based Manual-to-Automated Test Case Translation
-
-Take a manual test case as input, execute it with an AI agent, and translate it into a sequence of automated steps.
-
 #### AI-based Test Case Generation 
 
-Generate test case templates for a framework based on a description of the application under test (AUT).
+Generate test cases for a framework from requirements, a description of the application under test (AUT), and screenshots.
 
-### SpiraTest Integration Enhancements
+#### Smart Libraries
 
-- **Importing manual tests**: Enhance and improve the process of importing manual test cases from Spira into Rapise.
+Generate a custom library for a specific UI control with AI, including recording support, documentation, and tests.
+
+#### Context Management in AI Chats
+
+Keep long agentic chats within budget by summarizing history and trimming large tool outputs, so they use fewer tokens.
 
 ### Object Repository Management
 
@@ -57,14 +74,13 @@ Generate test case templates for a framework based on a description of the appli
 ### UX Enhancements
 
 - **Recorder Dialog 2.0**: Ability to fine-tune captured steps during recording.
-- **Simplified installation/upgrade**: Removes the need to uninstall Rapise before an upgrade.
 - **Custom Start Page**: Allows a test framework or test to have a custom start page that can interact with the test (e.g., rebuild the test structure, display a graph, modify the test) and show application-specific information about the test.
 - **Mobile**: Mirror the device screen during recording/playback.
 
 ### Integrations
 
 - **Jenkins plugin**: A plugin to simplify running Rapise tests from Jenkins.
-- **Visual Studio Code integration**: A code helper for Rapise objects/actions. Start recording/playback from VS Code.
+- **AI coding agents integration**: Run tests, read reports, and edit Page Objects from VS Code and other AI coding agents through the Rapise MCP server.
 - **Azure Test Plans integration**: Linking to a test case in an Azure Test Plan.
 
 ### Features

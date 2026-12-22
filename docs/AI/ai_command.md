@@ -111,7 +111,7 @@ An `AI` row must have a non-empty command description. An `AI` command can be mu
 
 ![Login multiline](img/AI_login_as_librarian_multiline.png)
 
-To add a new line while editing a cell, press F2. Then, pressing Enter will add a new line.
+To add a new line while editing a cell, press F2 or Ctrl+click the cell to open the [popup editor](../Guide/rvl_editor.md#popup-editor-for-cell-contents). Then, pressing Enter will add a new line. Press Ctrl+Enter to save the command.
 
 ### Implementation
 
@@ -144,6 +144,8 @@ Variables allow dynamic data to be used in the AI-generated code. For example, *
 However, if a variable is available, the AI will use it when generating the code. See how it used the `authorAge` variable:
 
 ![Create Author with Variable](img/AI_create_author_with_var.png)
+
+A step can also save a value from the application into a variable, and later steps can use it as a `{reference}`. See [AiTranslator Variables](aitranslator.md#variables).
 
 ### Repository Objects
 
@@ -294,6 +296,8 @@ In this example, we can see that the AI is clever enough to insert the `clear` c
 
 !!! note
     Rapise looks for the `AIPrompt.txt` file in two folders: `%WORKDIR%/AI` and `%WORKDIR%/Shared`. If both files exist, information from both is used.
+
+    Libraries can also provide their own `AIPrompt.txt` with platform-specific instructions. See [Library Instructions](aitranslator.md#library-instructions).
 
 ### Including Prompts in Prompts
 
