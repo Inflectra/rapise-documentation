@@ -3,6 +3,114 @@
 !!! note ""
     We update this list regularly. For the most recent list of KBs please navigate to [Inflectra Knowledge Base](https://www.inflectra.com/Support/KnowledgeBase/rapise/List.aspx)
 
+### <a onclick="return RegisterKbClick('KB1005', 'Best Practices and Methods for Scrolling in Mobile Automation with Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB1005.aspx">KB1005</a> Best Practices and Methods for Scrolling in Mobile Automation with Rapise
+
+Learn the recommended approaches, code examples, and best practices for performing reliable vertical and horizontal scrolling in Android, iOS, and hybrid mobile applications using Rapise (Android/iOS global objects, W3C Actions via AppiumDriver, native selectors, and WebView JavaScript).
+
+### <a onclick="return RegisterKbClick('KB1002', 'How Spira Secures PII and PHI in Requirements, Test Cases and Test Data')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB1002.aspx">KB1002</a> How Spira Secures PII and PHI in Requirements, Test Cases and Test Data
+
+We are often asked how Spira and its AI features protect personally identifiable information (PII) and protected health information (PHI) that may appear in requirements, test cases or test data.  Below we describe the various protections Inflectra's solutions provide.
+
+### <a onclick="return RegisterKbClick('KB1001', 'Rapise JavaScript debugger ignores breakpoints on Windows 11')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB1001.aspx">KB1001</a> Rapise JavaScript debugger ignores breakpoints on Windows 11
+
+On Windows 11 version 24H2 and later, breakpoints may not work when you debug a Rapise legacy test that runs with the old WScript engine. This article explains why and how to fix it.
+
+### <a onclick="return RegisterKbClick('KB998', 'How to Work with Dynamic XPaths (Dynamic Locators) for Mobile Testing in Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB998.aspx">KB998</a> How to Work with Dynamic XPaths (Dynamic Locators) for Mobile Testing in Rapise
+
+Learn how to interact with mobile elements that have changing attributes (such as a dynamic resource-id based on the date) or require relative location (such as clicking an "Edit" button next to a specific, variable item name in a mobile app). This article demonstrates how to dynamically construct and update a mobile object's XPath during runtime using both RVL (Rapise Visual Language) and JavaScript.
+
+### <a onclick="return RegisterKbClick('KB997', 'Handling Complex Mobile UI Hierarchies using Page Objects and AI Code Assistant')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB997.aspx">KB997</a> Handling Complex Mobile UI Hierarchies using Page Objects and AI Code Assistant
+
+When recording mobile tests (iOS or Android), deep UI structures and complex nested containers can result in fragile locators and a cluttered object tree. This article demonstrates the recommended best practice: mapping only the "Root" container element and using the Rapise AI Code Assistant to generate Page Object functions that traverse the hierarchy and interact with dynamic elements.
+
+### <a onclick="return RegisterKbClick('KB993', 'How to Use the Generator Global Object in Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB993.aspx">KB993</a> How to Use the Generator Global Object in Rapise
+
+A comprehensive guide on using the Generator global object to produce unique, sequential, and formatted data input in your automated tests.
+
+### <a onclick="return RegisterKbClick('KB990', 'Using XPath Syntax for Mobile Elements (Android & iOS)')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB990.aspx">KB990</a> Using XPath Syntax for Mobile Elements (Android & iOS)
+
+A comprehensive guide to understanding and writing XPath locators for mobile applications (Android and iOS) when using Rapise and the underlying Appium mobile profiles.
+
+### <a onclick="return RegisterKbClick('KB989', 'How to Read and Extract an OTP from an SMS on Android')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB989.aspx">KB989</a> How to Read and Extract an OTP from an SMS on Android
+
+This article demonstrates how to automate Two-Factor Authentication (2FA) by switching from your application under test (AUT) to the Android Google Messages app, reading the latest SMS, extracting the numeric One-Time Password (OTP), and returning to your app to enter the code.
+
+### <a onclick="return RegisterKbClick('KB987', 'OTP Public Module')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB987.aspx">KB987</a> OTP Public Module
+
+OTP (One-Time Password) module enables generation of time-based one-time passwords (TOTP) for automated testing of multi-factor authentication workflows in Rapise.
+
+### <a onclick="return RegisterKbClick('KB984', 'Green Screen Support in Rapise: Automating 3270 and 5250 Terminals')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB984.aspx">KB984</a> Green Screen Support in Rapise: Automating 3270 and 5250 Terminals
+
+Many organizations still depend on terminal-based applications, commonly called green screen applications. These applications typically use protocols such as IBM 3270 or IBM 5250 and do not expose controls in the same way as regular Windows or web applications. Rapise can automate these applications using protocol-aware terminal interfaces.
+
+### <a onclick="return RegisterKbClick('KB978', 'Library Information System - iOS Demo Application')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB978.aspx">KB978</a> Library Information System - iOS Demo Application
+
+An overview and downloadable application bundle for the Library Information System (LIS) iOS demo application. This sample application is designed for practicing and demonstrating mobile UI automation testing with Inflectra Rapise.
+
+### <a onclick="return RegisterKbClick('KB977', 'Loading Projects and Users in Bulk into Spira using Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB977.aspx">KB977</a> Loading Projects and Users in Bulk into Spira using Rapise
+
+We have had several customers ask us for a way to load users and projects into Spira (SpiraTest, SpiraTeam, and SpiraPlan) in bulk. A common use case is for educational institutions that need to be able to create individual projects for students so that they can work in an isolated workspace. If you have 30 students in a class, you will need to create 30 Spira products, with a user mapped to each. This article provides information on how to easily do this using Rapise.
+
+### <a onclick="return RegisterKbClick('KB975', 'How to Set Up Daily and On-Demand Execution of Multiple Test Sets using the TestRunner Module')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB975.aspx">KB975</a> How to Set Up Daily and On-Demand Execution of Multiple Test Sets using the TestRunner Module
+
+A step-by-step tutorial on how to use the Rapise TestRunner public module to automate, orchestrate, and rerun multiple test sets across your projects.
+
+### <a onclick="return RegisterKbClick('KB972', 'Library Information System - Android Demo Application')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB972.aspx">KB972</a> Library Information System - Android Demo Application
+
+An overview and downloadable APK for the Library Information System (LIS) Android demo application. This sample application is designed for practicing and demonstrating mobile UI automation testing with Inflectra Rapise.
+
+### <a onclick="return RegisterKbClick('KB971', 'Troubleshooting: RapiseLauncher Repeatedly Executes Missed Scheduled Tests After Coming Back Online')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB971.aspx">KB971</a> Troubleshooting: RapiseLauncher Repeatedly Executes Missed Scheduled Tests After Coming Back Online
+
+This article explains why RapiseLauncher may continuously run the same recurring Test Set on every polling cycle after the execution host has been offline, and provides steps to resolve and manage this execution loop.
+
+### <a onclick="return RegisterKbClick('KB970', 'How to Configure Appium Device Farm with Authentication in Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB970.aspx">KB970</a> How to Configure Appium Device Farm with Authentication in Rapise
+
+A step-by-step guide on how to set up a local Appium Device Farm with authentication enabled, generate access tokens, and configure Rapise to authenticate and run mobile tests on the farm. Note: While this guide uses Android testing on Windows as an example, a very similar setup can be applied to iOS testing on macOS.
+
+### <a onclick="return RegisterKbClick('KB966', 'How To Terminate a Desktop Application Being Tested When Rapise Test Fails')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB966.aspx">KB966</a> How To Terminate a Desktop Application Being Tested When Rapise Test Fails
+
+We had a customer that was looking for a way to automatically launch a desktop application and then always terminate that application when the test completes, on either a pass or a fail. They weren't sure how to add the necessary logic when using Rapise Visual Language (RVL).
+
+### <a onclick="return RegisterKbClick('KB965', 'Automating Desktop Outlook olk.exe as a Web App using Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB965.aspx">KB965</a> Automating Desktop Outlook olk.exe as a Web App using Rapise
+
+This working sample shows the approach may be used for automating Electron-based desktop applications. I.e. those that use Chrome/MS Edge under the hood.
+
+### <a onclick="return RegisterKbClick('KB963', 'Executing Automated Rapise Test Cases: SpiraTest vs. Spira Dashboard')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB963.aspx">KB963</a> Executing Automated Rapise Test Cases: SpiraTest vs. Spira Dashboard
+
+This article explains the differences in executing automated test cases directly from the Spira web interface versus using the Spira Dashboard inside Rapise, including how to run individual test cases.
+
+### <a onclick="return RegisterKbClick('KB962', 'Rapise Floating License Fails to Activate and is Missing from SpiraTest Administration')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB962.aspx">KB962</a> Rapise Floating License Fails to Activate and is Missing from SpiraTest Administration
+
+Troubleshooting guide for an issue where Rapise remains unactivated after successfully completing the floating license activation steps, accompanied by a missing "Rapise Floating License" menu item in the SpiraTest Administration Integration settings.
+
+### <a onclick="return RegisterKbClick('KB957', 'Executing an UFT Test case from Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB957.aspx">KB957</a> Executing an UFT Test case from Rapise
+
+This is a short snippet that allows you running existing QTP/UFT/OpenText test from Rapise and have execution status and result in the report.
+
+### <a onclick="return RegisterKbClick('KB956', 'How to Configure SSL Certificate Validation for Rapise AI Server (Self-Signed & ZScaler)')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB956.aspx">KB956</a> How to Configure SSL Certificate Validation for Rapise AI Server (Self-Signed & ZScaler)
+
+This article explains how to resolve SSL/TLS certificate errors (such as DEPTH_ZERO_SELF_SIGNED_CERT) in the Node.js-based rapise-ai-server component. It provides instructions on how to configure the server to trust custom root certificates (like ZScaler), accept specific self-signed certificates, or completely bypass SSL validation using a .env configuration file.
+
+### <a onclick="return RegisterKbClick('KB955', 'Configuring a Self-Hosted Selenium Server on macOS to Test Safari with Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB955.aspx">KB955</a> Configuring a Self-Hosted Selenium Server on macOS to Test Safari with Rapise
+
+This article outlines the procedure for downloading and running the Selenium Standalone Server on a macOS machine. It also provides step-by-step instructions on configuring Apple's Safari browser for automated testing and setting up a Selenium profile in Rapise to connect to the server and execute web tests.
+
+### <a onclick="return RegisterKbClick('KB954', 'Fixing Edge WebDriver Download Failure')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB954.aspx">KB954</a> Fixing Edge WebDriver Download Failure
+
+When attempting to test connection to Microsoft Edge, older versions of Rapise may fail to automatically download and update the required Edge WebDriver.  In this case Rapise shows "Failed to connect to: Edge" error message and the rapise_ide.log file contains "edgedriver_win32.zip download request failed with status code: Conflict, reason phrase: Public access is not permitted on this storage account.". This article explains the underlying cause of this error and provides a manual workaround using Microsoft's updated download URLs.
+
+### <a onclick="return RegisterKbClick('KB953', 'How to Prevent Android Emulator Lag During Video Conferences and Screen Sharing')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB953.aspx">KB953</a> How to Prevent Android Emulator Lag During Video Conferences and Screen Sharing
+
+When running automated mobile tests in Rapise, you may experience severe performance degradation in the Android Simulator (Emulator) if you join a video conference or start screen sharing (e.g., using Google Meet via Chrome). The emulator may become 10 to 20 times slower, causing random test failures and timeouts. This article explains how to resolve this hardware contention issue by using a "Google APIs" system image to force Hardware Acceleration.
+
+### <a onclick="return RegisterKbClick('KB952', 'How to Record iOS Test Execution Video with Appium in Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB952.aspx">KB952</a> How to Record iOS Test Execution Video with Appium in Rapise
+
+A guide on how to configure and capture iOS screen recordings during mobile test execution using Appium and Rapise. This article covers the installation of necessary Mac dependencies (ffmpeg) and how to invoke Rapise's built-in AppiumDriver actions to start, stop, and process the video recording.
+
+### <a onclick="return RegisterKbClick('KB950', 'How Does Rapise Differ from Ansible from RedHat for Automated Testing?')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB950.aspx">KB950</a> How Does Rapise Differ from Ansible from RedHat for Automated Testing?
+
+We had a customer ask us how Ansible (from RedHat) and Rapise compare. Well they really address two different needs in terms of automation: While both are powerful automation tools, they live in different worlds of the software lifecycle. They address two very different layers of a project: functional validation (Rapise) versus environment/infrastructure validation (Ansible). However they can be used together to cover the end to end testing of applications and infrastructure.
+
 ### <a onclick="return RegisterKbClick('KB947', 'Running Rapise Tests with GitLab CI/CD')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB947.aspx">KB947</a> Running Rapise Tests with GitLab CI/CD
 
 This guide covers how to run Rapise automated tests from a GitLab pipeline.
@@ -165,7 +273,7 @@ Ionic is an open source UI toolkit for building performant, high-quality mobile 
 
 ### <a onclick="return RegisterKbClick('KB796', 'Useful Page Objects')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB796.aspx">KB796</a> Useful Page Objects
 
-Sample framework including general purpose page objects that you may find useful in your test cases (KeyboardHelper, ListChecker, ManagedHelper, StringChecker, TableHandler). Help pressing special keys, comparing lists, accessing managed popup windows, checking unique strings and string formatting, working with standard web table.
+Sample framework including general purpose page objects that you may find useful in your test cases (KeyboardHelperListChecker, ManagedHelper, StringChecker, TableHandler, WebPageHelper, ExtentReports, PDF, Playwright, Sfdc, RapiseUtils, AiRobot, AiTester, TestRunner, CmdHelper). Help pressing special keys, comparing lists, accessing managed popup windows, checking unique strings and string formatting, working with standard web table.
 
 ### <a onclick="return RegisterKbClick('KB790', 'How to resign a third-party .ipa file to run it on a real iOS device')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB790.aspx">KB790</a> How to resign a third-party .ipa file to run it on a real iOS device
 
@@ -1163,17 +1271,17 @@ From this article you will learn how to pass additional parameters to Selenium o
 
 Sauce Labs allows users to run tests in the cloud on different combinations of browser and OS versions as well as mobile devices and emulators. Learn how to configure Selenium and Mobile profiles in Rapise to enable connection to Sauce Labs services. Requires Rapise 5.3+
 
-### <a onclick="return RegisterKbClick('KB278', 'How to run a cross-browser test on a mobile device?')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB278.aspx">KB278</a> How to run a cross-browser test on a mobile device?
+### <a onclick="return RegisterKbClick('KB278', 'How to Run a Cross-Browser Web Test on a Mobile Device (Android & iOS)')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB278.aspx">KB278</a> How to Run a Cross-Browser Web Test on a Mobile Device (Android & iOS)
 
-Let's assume you have a cross-browser test which was created on desktop and can be successfully executed on any desktop browser (Chrome, Firefox, Internet Explorer, Safari). You want to execute this test on your mobile devices or emulators. Learn how from this article. Requires Rapise 5.3+
+Suppose you have a cross-browser web test recorded on a desktop browser (such as Chrome or Firefox) and want to execute the exact same test against mobile browsers (Google Chrome on Android or Apple Safari on iOS) without re-recording or modifying the test steps. This article describes how to configure Rapise and Appium to execute cross-browser web tests on mobile devices and emulators.
 
 ### <a onclick="return RegisterKbClick('KB277', 'Tips & Tricks for Rapise and Dynamics 365 for Sales')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB277.aspx">KB277</a> Tips & Tricks for Rapise and Dynamics 365 for Sales
 
 Essential information to get started with testing Dynamics 365 for Sales.
 
-### <a onclick="return RegisterKbClick('KB276', 'How to upgrade Chrome browser on Android emulator')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB276.aspx">KB276</a> How to upgrade Chrome browser on Android emulator
+### <a onclick="return RegisterKbClick('KB276', 'How to Upgrade Google Chrome on an Android Emulator for Appium & Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB276.aspx">KB276</a> How to Upgrade Google Chrome on an Android Emulator for Appium & Rapise
 
-Appium requires certain version of Chrome to work with. Even Android 7.0 is shipped with Chrome 51 and this is too old version. From this article you will learn how to upgrade Chrome on your Android emulator.
+When running mobile web or hybrid application automated tests using Rapise and Appium, the pre-installed version of Google Chrome on Android Virtual Devices (AVDs) is often outdated. Because Appium's chromedriver requires a compatible version of Chrome to automate browser sessions, updating Chrome is necessary. This article explains how to properly update Google Chrome on modern Android emulators (Android 10+ / API 29+).
 
 ### <a onclick="return RegisterKbClick('KB275', 'JSON in Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB275.aspx">KB275</a> JSON in Rapise
 
