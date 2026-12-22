@@ -39,6 +39,7 @@ See [Adding Files from Test Folder](#adding-files-from-test-folder).
 
 *   **Reload**: Refreshes objects and test cases.
 *   ... Same as the context menu for [Folder Node](#folder-context-menu)
+*   **Clean Up...**: Opens the [Clean Up](#clean-up) dialog to delete reports, logs and other temporary files.
 *   **Rebuild Framework Metadata...**: Forces the regeneration of metadata for the entire framework.
 
 ## Filtering
@@ -130,6 +131,71 @@ You can configure a filter group or real folder by editing the group properties:
 *   **IsFilterGroup**: Set to `True` if the directory should display a list of files that match the **FilterWildcard** within the **FilterPath**, or if it is a **RealFolder**.
 *   **Name**: The name of the group/folder.
 *   **RealFolder**: Represents a physical folder that actually exists on the disk.
+
+## Clean Up
+
+Reports, logs and other generated files accumulate over time. They take disk space and slow down Rapise. Use the **Clean Up** dialog to find and delete them.
+
+### How to Open
+
+Right-click the root node in the Test Files view and select **Clean Up...**.
+
+### What Is Shown
+
+The dialog scans the test folder and lists the files that can be removed. Each file is shown in only one node, the first one below that matches it:
+
+*   **Reports folders (Reports/\*\*)**: Everything inside any `Reports` folder.
+*   **Other reports (\*.trp)**: Report files stored outside of `Reports` folders, for example next to the test.
+*   **Log files (\*.log)**
+*   **Intermediate Files**: A group of files generated while recording and playing back tests. It has the following sub-groups:
+    *   **Player files (Play.cmd, Record.cmd)**
+    *   **SmartAction files (actions.json, smartaction.json)**
+    *   **SmartAction patch files (\*.jspatch)**
+    *   **TAP files (\*.tap)**
+    *   **Local user settings (\*.sstest.user)**: Per-user settings of the test, similar to `.user` files in Visual Studio.
+*   **Others not included into the test**: Any other file that is not explicitly added to the test and does not match the nodes above.
+
+The following are never shown:
+
+*   `.sstest` and `.metadata` files, and the test script, objects, metadata and user functions files.
+*   `Entries.json`, `Repository.json`, `LastConfig.json.user` and `ai.commands.json`.
+*   The `AI` and `Lib` folders located directly in the test folder.
+*   `node_modules`, `.git`, `.vscode`, `.kiro` and `.svn` folders.
+*   Folders of sub-tests that are not loaded as a part of this test.
+
+Each node shows the number of files and their total size.
+
+### Selecting Files
+
+*   Use the check boxes to select files. Checking a group or a node selects all files under it.
+*   **Select All** and **Select None** apply to the files currently shown.
+*   The status line shows the number and the total size of the selected files.
+
+### Filtering
+
+Type in the **Filter** box to narrow down the list. The tree is refreshed while you type, once the text is longer than 3 characters. Only the nodes that contain matching files are shown, and they are expanded.
+
+*   A wildcard (default) is matched against the file name. If it contains `/` or `\`, it is matched against the path relative to the test folder. For example, `*.trp` or `*/Reports/*`.
+*   A wildcard that does not end with `*` or `?` gets an implicit `*` at the end: `combodo` is the same as `combodo*`.
+*   Separate several wildcards with `;`.
+*   Check **Regex** to use a regular expression matched against the relative path.
+
+### Regrouping
+
+Right-click a node to change how its files are arranged:
+
+*   **Group as is (by path)**: A flat list sorted by path. This is the default.
+*   **Group by extension**: Sub-groups for each file extension.
+*   **Group by name and extension**: Sub-groups for each file name, for example all `Play.cmd` files.
+
+The setting of the **Intermediate Files** node applies to all its sub-groups. The choice is kept until the dialog is closed.
+
+### Deleting Files
+
+Click **Delete** to remove the selected files. After confirmation, the files are deleted permanently and are **not** moved to the Recycle Bin. Folders that become empty are removed as well. The Test Files view is reloaded afterwards.
+
+!!! warning
+    Deleted files cannot be restored. Review the selection before you confirm.
 
 ## Adding Files from Test Folder
 
