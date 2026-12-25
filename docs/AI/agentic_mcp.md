@@ -22,18 +22,9 @@ The [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) is an open 
 
 ### Rapise MCP Server
 
-Provides tools for interacting with your Rapise testing framework:
+Provides tools for working with your Rapise testing framework: test cases and their AI scenarios, test runs and reports, framework files and Page Objects. In Rapise 9.2 and later it also searches the Rapise documentation and imports Spira test cases.
 
-- List and search test cases
-- Read test case content (RVL, JavaScript)
-- Execute tests
-- Access object repositories
-- Work with Page Objects and Modules
-- Create and edit Page Objects: add, change or remove actions and their parameters, and run a Page Object action
-- Search the Rapise documentation and read its sections (Rapise 9.2 and later)
-- Import Spira test cases into Rapise test cases (Rapise 9.2 and later)
-
-The Rapise MCP server also runs outside the AI Dashboard. External AI clients that support MCP can connect to it at `http://localhost:<port>/mcp`, where `<port>` is the **MCP Server Port** in [Rapise Settings](../Guide/options_dialog.md#mcp-server). Rapise accepts requests only from local programs. Requests that come from web pages of other sites are refused.
+External AI clients, such as Kiro, VS Code with GitHub Copilot, Claude Code and OpenAI Codex, can use the Rapise MCP server too. See [Rapise MCP Server](rapise_mcp.md) for the setup, the list of tools and the security notes.
 
 ### Spira MCP Server
 
@@ -113,12 +104,7 @@ The question mark next to **MCP servers** opens a short help topic about these s
 
 ## Importing Spira Test Cases
 
-Ask the MCP Agent to import a Spira test case into a Rapise test case, for example *import TC:20001 from Spira project 12 into the new test case "Login"*. Rapise downloads the steps from Spira and writes them in one of two forms:
-
-- **AI scenario** (the default). Each Spira step becomes an AI step in the scenario of the test case. The sample data and the expected result of the step are added as `Sample Data:` and `Expected Result:` lines. Each `${name}` placeholder becomes a variable. See [AiTranslator](aitranslator.md).
-- **Manual steps**. The steps are stored as classic manual steps, and the test stays a manual test. Ask for this explicitly, for example *import it as manual steps*.
-
-The import does not overwrite an AI scenario that already has steps. Import into a new test case instead. To import a whole Spira folder, the agent creates one Rapise test case for each Spira test case and imports them one at a time.
+Ask the MCP Agent to import a Spira test case into a Rapise test case, for example *import TC:20001 from Spira project 12 into the new test case "Login"*. Rapise downloads the steps from Spira and writes them as an AI scenario (the default) or as manual steps. If the framework is synchronized with the same Spira project, the import also links the Rapise test case to the Spira test case, so **Sync with Spira** does not create a second one. See [Importing Test Cases](import_test_cases.md#importing-from-spira-with-the-mcp-agent).
 
 ## How It Works
 
@@ -163,7 +149,7 @@ Found 5 test cases related to user authentication:
 **You**: "Create a test case that verifies users can add items to their shopping cart"
 
 **Agent**: I'll create a new test case for the shopping cart functionality.
-*[Calls create_test_case tool]*
+*[Calls create_test_case and update_test_case_scenario tools]*
 
 Created test case "Add Items to Shopping Cart" with the following steps:
 1. Navigate to product catalog
@@ -177,7 +163,7 @@ Created test case "Add Items to Shopping Cart" with the following steps:
 **You**: "Why did the checkout tests fail yesterday?"
 
 **Agent**: Let me look at the recent test runs for checkout tests.
-*[Calls get_test_runs and get_test_case_details tools]*
+*[Calls Spira MCP tools to read the test runs of the checkout test cases]*
 
 The checkout tests failed due to:
 - TC045: Timeout waiting for payment gateway response
@@ -227,6 +213,8 @@ The policies are saved in `mcp-servers.json` (`autoApprove` and `disabledTools` 
 ## See Also
 
 - [AI Dashboard](ai_dashboard.md)
+- [Rapise MCP Server](rapise_mcp.md)
+- [Importing Test Cases](import_test_cases.md)
 - [Spira Integration](../Guide/spiratest_integration.md)
 - [AiTranslator](aitranslator.md)
 - [AI Command](ai_command.md)

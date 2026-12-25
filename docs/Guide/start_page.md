@@ -41,7 +41,7 @@ The **Ask AI** button opens the Rapise Help chat in the [AI Panel](../AI/agentic
 
 **Ask AI** needs:
 
-*   The [MCP server](../AI/agentic_mcp.md) enabled: set **MCP Server Port** in **Settings > Global** (the usual value is 8275) and restart Rapise. The button is not shown when the MCP server is off.
+*   The [MCP server](../AI/rapise_mcp.md) enabled: **MCP Server Port** in **Settings > Global** is not 0 (the default is 8275). The button is not shown when the MCP server is off.
 *   An AI provider. Without one, **Ask AI** explains what to set up instead of opening the chat. You can use [Inflectra.ai](../AI/ai_dashboard.md#inflectraai), which needs no keys of your own, or your own provider (Amazon Bedrock, Azure, OpenAI or Google) with your own keys. Both are configured in the [AI Dashboard settings](../AI/ai_dashboard.md#settings).
 
 ## How to Open

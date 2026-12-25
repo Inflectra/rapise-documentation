@@ -410,6 +410,8 @@ nav:
     - 'AiTester': 'AI/aitester.md'
     - 'AiRobot': 'AI/airobot.md'
     - 'Agentic Chat with MCP': 'AI/agentic_mcp.md'
+    - 'Rapise MCP Server': 'AI/rapise_mcp.md'
+    - 'Importing Test Cases': 'AI/import_test_cases.md'
 - 'Manuals':
     - 'Rapise Installation Guide': 'Manuals/Rapise_Installation_Guide.md'
     - 'Spira Dashboard': 'Guide/spira_dashboard_2.md'
@@ -428,7 +430,7 @@ nav:
     - 'Training': 'Intro/training.md'
     - 'Playground': 'Intro/uitap.md'
 - 'Release Notes':
-    - 'Release Notes for 9.1': 'New/9_2.md'
+    - 'Release Notes for 9.2': 'New/9_2.md'
     - 'Release Notes for 9.1': 'New/9_1.md'
     - 'Release Notes for 9.0': 'New/9_0.md'
     - 'Release Notes for 8.6': 'New/8_6.md'

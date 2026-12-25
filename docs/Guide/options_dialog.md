@@ -61,10 +61,10 @@ If no proxy is specified, Rapise uses the operating system's settings. Proxies c
 
 ### MCP Server
 
-*   **MCP Server Port**: Starts the MCP server on http://localhost:&lt;port&gt;/mcp. If the port is set to 0, no MCP server is started.
+*   **MCP Server Port**: Starts the [Rapise MCP server](../AI/rapise_mcp.md) on http://localhost:&lt;port&gt;/mcp. The default port is 8275. If the port is set to 0, no MCP server is started. A new port is used at once, you do not need to restart Rapise.
 
 !!! note 
-    MCP is an experimental feature and it is disabled by default. Once you enable it, note that you must have only one instance of Rapise running and MCP server will work with it.
+    Only one Rapise window can use the port. AI agents work with the framework that is open in that window.
 
 ### Misc
 
