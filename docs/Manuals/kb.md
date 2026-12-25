@@ -185,7 +185,7 @@ Rapise 8.3 introduces AI-powered capabilities for executing test cases. To lever
 
 ### <a onclick="return RegisterKbClick('KB881', 'Importing Manual Test Cases from Spira to Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB881.aspx">KB881</a> Importing Manual Test Cases from Spira to Rapise
 
-If you have manual tests saved in Spira and want to automate some of them, you can import these tests into a Rapise Framework. From there, you can automate the steps using the record-and-edit features or leverage AI tools for automation.
+If you have manual tests saved in Spira and want to automate some of them, you can import these tests into a Rapise Framework. From there, you can automate the steps using the record-and-edit features or leverage AI tools for automation. Note: This article describes the legacy process. For the current way to import manual test cases from Spira with Rapise 9.2 (the MCP Agent, the RapiseUtils DoImportManualAI action, or other sources), see Importing Test Cases.
 
 ### <a onclick="return RegisterKbClick('KB880', 'Run Playwright code with Rapise')" target="_blank"  href="https://www.inflectra.com/Support/KnowledgeBase/KB880.aspx">KB880</a> Run Playwright code with Rapise
 
